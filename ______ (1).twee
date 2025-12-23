@@ -1,0 +1,1116 @@
+:: StoryTitle
+歡迎來我家玩
+
+
+:: StoryData
+{
+  "ifid": "9476AD09-A75E-4754-A2C7-594D9DC8BA49",
+  "format": "Harlowe",
+  "format-version": "3.3.9",
+  "start": " 开始",
+  "zoom": 1
+}
+
+
+:: \ 开始 {"position":"2050,100","size":"100,100"}
+欢迎来到中文教室,
+让我们一起来学习今天的主题“欢迎到我家玩”。
+
+你可以按(Link:"这里")[(goto:"课程目标")]进入[[课程目标]]
+
+
+本教材内容节选并改编自《时代华语 第二册》(辅仁大学华语文教学中心)，仅供教学与学习使用。
+
+
+:: ActAskNeighbor {"position":"1950,2050","size":"100,100"}
+(set: $living to $living + 1)
+
+美心一边走一边看街道，还问了明生很多关于邻居和周边商店的事。
+她发现这里不仅社区好，连外面都很方便，真想搬过来。
+
+[[看看今晚的结果->CheckEnding2]]
+
+
+:: ActInviteBack {"position":"2075,2050","size":"100,100"}
+(set: $friend to $friend + 1)
+
+美心开心地牵着可欣的手，对明生说：「说好了喔，下次换我做东，我们再聚一次！」
+大家都笑了，觉得大家的距离拉近了很多。
+
+[[看看今晚的结果->CheckEnding2]]
+
+
+:: ActWalkClose {"position":"2200,2050","size":"100,100"}
+(set: $love to $love + 1)
+
+美心自然地走到明生身边，跟他并肩走着，拉开了与可欣的距离。
+她小声地问明生：「你平常都一个人来吃牛排吗？或许下次我们可以一起来。」
+这个小小的动作，让两人的空气多了一点不好說的感觉。
+
+[[看看今晚的结果->CheckEnding2]]
+
+
+:: ChatSafetyMeixin {"position":"2700,1400","size":"100,100"}
+(set: $meixin to $meixin + 1)
+
+妳拍拍美心：「别担心，明生都说现在有人负责安全了。」
+美心点点头：「也是啦，看到警察帮忙就放心了。」
+
+[[继续往前走，看到一大片草地->SceneLawn]]
+
+
+:: ChatSafetyMingsheng {"position":"2575,1400","size":"100,100"}
+(set: $mingsheng to $mingsheng + 1)
+
+妳看着明生说：「社区安全真的很重要，现在有人负责，你住这里我们也比较放心。」
+明生觉得妳很关心他，开心地笑了。
+
+[[继续往前走，看到一大片草地->SceneLawn]]
+
+
+:: ChatSafetyRelax {"position":"2850,1400","size":"100,100"}
+(set: $relax to $relax + 1)
+
+妳看着周围安静的街道，觉得这里气氛很平静。
+这种舒服的感觉，应该不会被小意外影响。
+
+[[继续往前走，看到一大片草地->SceneLawn]]
+
+
+:: CheckEnding {"position":"2700,2175","size":"100,100"}
+(if: $goal is "relax" and $relax >= 2)[(goto: "EndingRelax")]
+(else-if: $goal is "mingsheng" and $mingsheng >= 2)[(goto: "EndingMingsheng")]
+(else-if: $goal is "meixin" and $meixin >= 2)[(goto: "EndingMeixin")]
+(else:)[(goto: "EndingNormal")]
+
+
+:: CheckEnding1 {"position":"1400,2175","size":"100,100"}
+(if: $community >= 2 and $community >= $romance and $community >= $friendship)[(goto: "EndingCommunity")]
+(else-if: $romance > $friendship and $romance >= 2)[(goto: "EndingRomance")]
+(else-if: $friendship > $romance and $friendship >= 2)[(goto: "EndingFriendship")]
+(else:)[(goto: "EndingNormal1")]
+
+
+:: CheckEnding2 {"position":"2075,2200","size":"100,100"}
+(if: $living >= 2 and $living >= $friend and $living >= $love)[(goto: "EndingLiving")]
+(else-if: $friend > $living and $friend >= 2)[(goto: "EndingFriend")]
+(else-if: $love > $living and $love >= 2)[(goto: "EndingLove")]
+(else:)[(goto: "EndingNormal2")]
+
+
+:: ChoiceCommunity {"position":"1525,1475","size":"100,100"}
+(set: $community to $community + 1)
+
+我决定展现这里的管理品质：
+「虽然上个月有汽车被偷，但因为警察来帮忙，很快就找到了。现在白天、晚上都有人负责安全。」
+
+美心点头：「社区安全真的很重要，听你这样说感觉很放心。」
+
+[[我们继续往前走，来到了大草地。->Grassland]]
+
+
+:: ChoiceFriendship {"position":"1400,1475","size":"100,100"}
+(set: $friendship to $friendship + 1)
+
+美心听了觉得很温暖：「听起来这里的人很热情呢！」
+我觉得成功拉近了跟新朋友的距离。
+
+[[我们继续往前走，来到了大草地。->Grassland]]
+
+
+:: ChoiceRomance {"position":"1275,1475","size":"100,100"}
+(set: $romance to $romance + 1)
+
+我试着製造一点浪漫气氛。
+可欣听了笑着说：「真的，这里晚上的确很安静。」
+美心则是在旁边点点头，觉得环境不错。
+
+[[我们继续往前走，来到了大草地。->Grassland]]
+
+
+:: Community {"position":"1525,1200","size":"100,100"}
+(set: $goal to "community")       <!-- 新增 -->
+(set: $culture to $community + 1)
+
+我要好好介绍社区，表现这里有多棒。(目标:介绍社区)
+
+[[大家刚进入到社区，美心就惊讶地看着四周。->Environment]]
+
+
+:: Dinner {"position":"1400,1900","size":"100,100"}
+可欣摸摸肚子说：「聊了这么久，我有一点儿饿了。」
+
+作为主人，我该怎么安排晚餐？
+
+* [[问可欣想吃什么？顺着她的爱好。->DinnerAskKexin]]
+* [[带她们去附近的便宜麵店，像家人一样轻松吃。->DinnerSimple]]
+* [[我请客！带她们去附近最有名的牛排馆，介绍在地美食。->DinnerTreat]]
+
+
+:: DinnerAskKexin {"position":"1275,2025","size":"100,100"}
+(set: $romance to $romance + 1)
+
+我问可欣：「妳想吃什麽？今天听妳的。」
+可欣觉得很贴心，我们决定去她喜欢的餐厅。
+
+[[前往餐厅的路上...->CheckEnding1]](set: $romance to $romance + 1)
+
+
+
+:: DinnerChoice {"position":"2075,1925","size":"100,100"}
+可欣摸摸肚子：「聊了这麽久，我有一点儿饿了。」
+明生大方地说：「今天我请客，去附近的餐厅吃牛排。从这里往前走，看到红绿灯右转就到了。」
+
+听到要请客，还要走路过去，美心的反应是？
+
+* [[ 一边走一边问：附近除了餐厅还有超市吗？生活方便吗？->ActAskNeighbor]]
+* [[太好了！这餐你请，下次换我请你们来我家玩！->ActInviteBack]]
+* [[走到明生旁边：我有点路痴，明生我走你旁边吧！->ActWalkClose]]
+
+
+:: DinnerSimple {"position":"1400,2025","size":"100,100"}
+(set: $friendship to $friendship + 1)
+
+我说：「附近有一家麵店很好吃，我们随便吃点吧。」
+美心觉得很自在，我们像老朋友一样边走边聊。
+
+[[前往餐厅的路上...->CheckEnding1]]
+
+
+:: DinnerTreat {"position":"1525,2025","size":"100,100"}
+(set: $friendship to $friendship + 1)
+
+我说：「附近有一家麵店很好吃，我们随便吃点吧。」
+美心觉得很自在，我们像老朋友一样边走边聊。
+
+[[前往餐厅的路上...->CheckEnding1]]
+
+
+:: EndingCommunity {"position":"1125,1325","size":"100,100"}
+
+(display:"UI-Nav")
+(display: "TaskResult1")
+(text-colour:green)[【社区推广大成功结局】]
+
+我指着前面的路：「从这里往前走，看到红绿灯，往右转就到了。」
+
+美心对可欣说：「明生住的地方真的太棒了，环境好、安全、又有好吃的餐厅。」
+可欣也点头：「听他介绍完，我也好想搬来这种社区住。」
+
+我觉得今天非常成功，让朋友们对我的生活环境留下了完美的印象。
+(display: "ScoreSummary1")
+
+
+:: EndingFriend {"position":"1750,1425","size":"100,100"}
+(display:"UI-Nav")
+(display: "TaskResult2")
+(text-colour:green)[【结局：三人行必有我师】]
+
+晚餐结束后，三个人依依不捨地道别。
+美心觉得今天不只参观了社区，更重要的是交到了两个好朋友。
+
+可欣说：「下次一定要再来露营喔！」
+美心用力点头：「一定！我们三人组缺一不可。」
+今晚，美心不再觉得自己是客人，而是他们最棒的伙伴。
+
+(display: "ScoreSummary2")
+
+
+:: EndingFriendship {"position":"1125,1575","size":"100,100"}
+(display:"UI-Nav")
+(display: "TaskResult1")
+(text-colour:yellow)[【欢乐新邻居结局】]
+
+去餐厅的路上，美心一直问我这里还有没有空房。
+她笑着说：「以后如果我搬过来，我们就可以常常一起吃饭、露营了！」
+
+虽然没有特别浪漫，但我赢得了一位潜在的好邻居和长期的玩伴。
+(display: "ScoreSummary1")
+
+
+:: EndingLiving {"position":"1750,1300","size":"100,100"}
+(display:"UI-Nav")
+(display: "TaskResult2")
+(text-colour:green)[【结局：未来的邻居】]
+
+吃完牛排后，美心认真地向明生询问了社区管理处的电话。
+「我是认真的，」美心说，「这里环境太好了，我决定要找时间来看房子。」
+
+明生和可欣都很惊喜：「真的吗？那以后我们就是邻居了！」
+美心看着夜晚的社区大楼，彷彿看到了自己未来的新家。
+
+(display: "ScoreSummary2")
+
+
+:: EndingLove {"position":"1750,1550","size":"100,100"}
+(display:"UI-Nav")
+(display: "TaskResult2")
+(text-colour:green)[【结局：友达以上】]
+
+回家的路上，美心觉得心情特别好。
+虽然今天没有明说，但她感觉到自己和明生之间多了一些特别的互动。
+
+临走前，明生突然说：「下次练球...只有我们两个也可以。」
+美心红着脸点点头。这或许是新恋情的开始喔！
+
+(display: "ScoreSummary2")
+
+
+:: EndingMeixin {"position":"2400,1525","size":"100,100"}
+(display:"UI-Nav")
+(display: "TaskResult3")
+(text-colour:green)[【结局：贴心的好姊妹】]
+
+在去牛排馆的路上，美心挽着妳的手，还在聊刚刚露营的话题。
+因为妳的鼓励和陪伴，美心今天觉得特别自在，
+没有因为来到陌生环境而感到拘束。
+
+妳觉得，能跟好朋友一起分享这样美好的午后，
+就是最棒的事情了。
+
+(display: "ScoreSummary3")
+
+
+:: EndingMingsheng {"position":"2400,1400","size":"100,100"}
+(display:"UI-Nav")
+(display: "TaskResult3")
+(text-colour:green)[【结局：明生的好朋友】]
+
+在去牛排馆的路上，明生一直走在妳旁边，继续介绍附近的餐厅。
+今天妳表现得很关心他的生活，也称赞了他的社区。
+
+明生看起来非常高兴，他觉得妳是真的很懂他的朋友。
+这顿牛排大餐，吃起来一定特别美味！
+
+(display: "ScoreSummary3")
+
+
+:: EndingNormal {"position":"2400,1650","size":"100,100"}
+(display:"UI-Nav")
+(display: "TaskResult3")
+(text-colour:green)[【结局：愉快的晚餐时光】]
+
+在去牛排馆的路上，大家有说有笑。
+虽然今天没有发生特别戏剧化的事情，但三个人聚在一起的感觉真的很不错。
+
+明生走在前面带路，说着那家餐厅的牛排有多好吃。
+美心在旁边看着街道风景，显得很开心。
+妳觉得肚子越来越饿了，现在最重要的事情，
+就是赶快去享用那顿美味的大餐！
+
+这是一个平凡但快乐的週末午后。
+
+(display: "ScoreSummary3")
+
+
+:: EndingNormal1 {"position":"1125,1700","size":"100,100"}
+(display:"UI-Nav")
+(display: "TaskResult1")
+(text-colour:grey)[【普通的聚餐结局】]
+
+大家开心地吃完晚餐，各自回家。
+今天过得还不错，但好像没有特别达成什麽目标。
+也许下次可以再试着明确一点？
+(display: "ScoreSummary1")
+
+
+:: EndingNormal2 {"position":"1750,1675","size":"100,100"}
+(display:"UI-Nav")
+(display: "TaskResult2")
+(text-colour:green)[【结局：愉快的一天】]
+
+晚餐很好吃，大家聊得很开心。
+美心觉得明生的社区确实不错，但可能暂时还是会住在自己家。
+
+不过，能出来走走、吃顿好料，还是很棒的週末。
+大家互道晚安，结束了这回合的社区导览。
+
+(display: "ScoreSummary2")
+
+
+:: EndingRelax {"position":"2400,1275","size":"100,100"}
+(display:"UI-Nav")
+(display: "TaskResult3")
+(text-colour:green)[【结局：惬意的生活家】]
+
+在去牛排馆的路上，妳看着街道上的红绿灯，听着鸟叫声。
+妳心里想，这里的环境真好。
+
+今天妳不只参观了朋友的家，更感受到了一种放松的生活态度。
+早上看阳光、闻花香，这种生活正是妳嚮往的。
+也许，妳也该考虑搬来这附近了？
+
+(display: "ScoreSummary3")
+
+
+:: EndingRomance {"position":"1125,1450","size":"100,100"}
+(display:"UI-Nav")
+(display: "TaskResult1")
+(text-colour:purple)[【浪漫升温结局】]
+
+去餐厅的路上，可欣故意走慢了一点，跟我并肩走着。
+她小声说：「下次如果有流星雨，我们再去草地看星星吧？」
+
+我知道，今天成功让她想起了那些美好的时刻。
+(display: "ScoreSummary1")
+
+
+:: Environment {"position":"1400,1350","size":"100,100"}
+美心抬头看着建筑物，惊讶地说：「这个社区好大啊！比我住的大多了。」
+
+听到她这麽说，我该怎麽介绍这里的环境呢？
+
+* [[看着可欣，说：这里不只大，晚上的气氛更棒喔。->ChoiceRomance]]
+* [[热情地说：对啊！这里住户都很好，住起来非常舒服。->ChoiceFriendship]]
+* [[认真介绍：这里虽然大，但现在有人负责保护安全，管理得很好。->ChoiceCommunity]]
+
+
+:: Friendship {"position":"1275,1200","size":"100,100"}
+(set: $goal to "friengship")        <!-- 新增 -->
+(set: $meixin to $friengship + 1)
+
+美心第一次来，我要让她觉得这里很棒 (目标：交朋友)。
+
+[[大家刚进入到社区，美心就惊讶地看着四周。->Environment]]
+
+
+:: Game1-生词字谜 {"position":"1775,400","size":"100,100"}
+(display:"UI-Nav")
+
+<iframe 
+  src="https://yyxsj09.github.io/20251118.1/" 
+  width="100%" 
+  height="800" 
+  style="border:1px solid #ccc;">
+</iframe>
+
+
+:: Game2-拼音填字 {"position":"1950,625","size":"100,100"}
+(display:"UI-Nav")
+
+<iframe 
+  src="https://yyxsj09.github.io/20251118.2/" 
+  width="100%" 
+  height="800" 
+  style="border:1px solid #ccc;">
+</iframe>
+
+
+:: Game3-生词配对 {"position":"1775,525","size":"100,100"}
+(display:"UI-Nav")
+
+<iframe 
+  src="https://yyxsj09.github.io/20251118.3/" 
+  width="100%" 
+  height="800" 
+  style="border:1px solid #ccc;">
+</iframe>
+
+
+:: Game4-随机生词 {"position":"2300,425","size":"100,100"}
+(display:"UI-Nav")
+
+<iframe 
+  src="https://yyxsj09.github.io/20251118.4/" 
+  width="100%" 
+  height="800" 
+  style="border:1px solid #ccc;">
+</iframe>
+
+
+:: Game5-口说挑战 {"position":"2175,625","size":"100,100"}
+(display:"UI-Nav")
+
+<iframe 
+  src="https://yyxsj09.github.io/20251118.5/" 
+  width="100%" 
+  height="800" 
+  style="border:1px solid #ccc;">
+</iframe>
+
+
+:: Game6-待解单字 {"position":"2325,550","size":"100,100"}
+(display:"UI-Nav")
+
+<iframe 
+  src="https://yyxsj09.github.io/20251118.6/" 
+  width="100%" 
+  height="800" 
+  style="border:1px solid #ccc;">
+</iframe>
+
+
+:: GoalMeixin {"position":"2850,1150","size":"100,100"}
+(set: $goal to "meixin")
+(set: $meixin to $meixin + 1)
+
+美心第一次来这里，好像对什麽都很好奇。
+妳决定今天要当个好朋友，让更气氛热闹。
+
+[[走进社区->SceneArrival]]
+
+
+:: GoalMingsheng {"position":"2700,1150","size":"100,100"}
+(set: $goal to "mingsheng")
+(set: $mingsheng to $mingsheng + 1)
+
+明生是妳的好朋友，难得来参观他的家，
+妳想多听听他的生活，给他一些支持。
+
+[[走进社区->SceneArrival]]
+
+
+:: GoalRelax {"position":"2575,1150","size":"100,100"}
+(set: $goal to "relax")
+(set: $relax to $relax + 1)
+
+妳深吸了一口气，觉得这里的空气真不错。
+既然来了，就要好好享受这个「又大又舒服」的社区。
+
+[[走进社区->SceneArrival]]
+
+
+:: Grassland {"position":"1400,1625","size":"100,100"}
+走到大门附近，美心指着前方：
+「对了，我在那边看到一大片草地，你们会在那里办活动吗？」
+
+这片草地是我最喜欢的地方，我该怎麽介绍？
+
+* [[提起上次跟可欣露营的回想，让她产生好印象。->MidReminisce]]
+* [[热情邀约美心，以后一起来露营。->MidInvite]]
+* [[介绍球场、游泳池和社区。->MidFacilities]]
+
+
+:: Meet {"position":"2075,1350","size":"100,100"}
+明生介绍说：「这个社区又大又舒服。虽然上个月有汽车被偷，但警察很快就帮忙找回来了。现在白天、晚上都有人负责安全。」
+
+美心点点头：「社区安全真的很重要。」她看到大门边有一大片草地。
+明生接着说：「晴天时我们会在这里踢足球、野餐，甚至露营。上週末我跟可欣就在这看星星，聊着聊着就睡着了。」
+
+听到这里，美心最有兴趣的是什麽？
+
+* [[问明生：这里真的很安全吗？我想知道更多。->TalkSafety]]
+* [[问明生：真好我也想要喔，以后我也可以来这里露营吗？->TalkFun]]
+* [[问明生：跟可欣两个人看星星？听起来好浪漫喔...->TalkRomance]]
+
+
+:: MemoryMeixin {"position":"2850,1650","size":"100,100"}
+(set: $meixin to $meixin + 1)
+
+妳拉着美心的手说：
+「下次妳一定要来！躺在草地上看星星，聊着聊着就睡着了，妳一定会喜欢。」
+
+美心听妳这麽说，更想搬来这里住了。
+
+[[这时候，明生提到了运动设备->SceneSports]]
+
+
+:: MemoryMingsheng {"position":"2700,1650","size":"100,100"}
+(set: $mingsheng to $mingsheng + 1)
+
+妳笑着对明生说：
+「对啊，那天晚上幸好你找了好位置，躺在草地上看星星，感觉真的很棒。」
+
+明生听了很高兴：「下次一定要再一起来。」
+
+[[这时候，明生提到了运动设备->SceneSports]]
+
+
+:: MemoryRelax {"position":"2575,1650","size":"100,100"}
+(set: $relax to $relax + 1)
+
+妳闭上眼睛回想：
+「晚上没有云的时候，躺在草地上聊天、看星星，感觉好轻松，我们聊着聊着就睡着了。」
+
+妳觉得住在这里的人，早上看到阳光、闻到花香，应该就不想去上班了。
+
+[[这时候，明生提到了运动设备->SceneSports]]
+
+
+:: MidAskPool {"position":"2200,1775","size":"100,100"}
+(set: $living to $living + 1)
+
+美心好奇地问：「我比较喜欢游泳，这里的游泳池环境怎麽样？冬天有温水吗？」
+明生详细介绍了泳池的设备。
+美心在心里偷偷帮这个社区又加了几分。
+
+[[这时候，可欣说她饿了。->DinnerChoice]]
+
+
+:: MidAskTeach {"position":"1950,1775","size":"100,100"}
+(set: $love to $love + 1)
+
+美心鼓起勇气，眼神认真地看着明生：「我想要进步嘛！如果是明生教我，我一定学得很快。」
+明生笑着答应：「好啊，有空就来，我教妳。」
+可欣在旁边看着，觉得美心今天特别积极。
+
+[[这时候，可欣说她饿了。->DinnerChoice]]
+
+
+:: MidChoice {"position":"2075,1625","size":"100,100"}
+明生指着前方：「这里还有两座球场和游泳池。有一个校友也住这，我常跟他打网球。」
+
+美心有些不好意思地说：「我也会打网球，可是打得不好。」
+可欣关心她：「没关係，只要有机会运动就好了。」
+明生也点头：「对啊，我常去游泳、打球，身体越来越健康了。」
+
+听到这里，美心要怎麽回答？
+
+* [[看着明生说：既然你是高手，那下次你手把手教我好不好？->MidAskTeach]]
+* [[听可欣的话：没错，大家一起玩，开心最重要。->MidRelax]]
+* [[问明生：除了网球，这里的游泳池大不大？乾淨吗？->MidAskPool]]
+
+
+:: MidFacilities {"position":"1525,1750","size":"100,100"}
+(set: $community to $community + 1)
+
+我热情地介绍：「当然！除了草地，这里还有两座球场和游泳池。住户品质很高，有一个校友也住这，我常跟他打网球。」
+
+可欣说：「有机会运动真好。」
+美心也说：「这种环境真的让人不想搬走呢。」
+
+[[聊了这麽久，大家都饿了。->Dinner]]
+
+
+:: MidInvite {"position":"1400,1750","size":"100,100"}
+(set: $friendship to $friendship + 1)
+
+我对美心说：「好玩得不得了！我们常在那里野餐。美心，妳以后也可以来这里露营喔！人多更热闹。」
+
+美心眼睛一亮：「真的吗？我很喜欢露营，听你这么说，我也好想搬来这里住。」
+
+[[聊了这么久，大家都饿了。->Dinner]]
+
+
+:: MidRelax {"position":"2075,1775","size":"100,100"}
+(set: $friend to $friend + 1)
+
+美心笑着对可欣说：「你说得对，我不该给自己压力。下次我们一起随便打打就好了。」
+可欣说：「好啊，好玩最重要。」
+三个人的气氛变得轻松愉快。
+
+[[这时候，可欣说她饿了。->DinnerChoice]]
+
+
+:: MidReminisce {"position":"1275,1750","size":"100,100"}
+(set: $romance to $romance + 1)
+
+我看着可欣说：「会啊！上个週末我们就在那里露营。躺在草地上看星星，聊着聊着就睡着了。」
+
+可欣脸红地笑了，回想起那天早上的阳光和鸟叫声。
+
+[[聊了这麽久，大家都饿了。->Dinner]]
+
+
+:: Romance {"position":"1400,1200","size":"100,100"}
+(set: $goal to "romance")         <!-- 新增 -->
+(set: $kexin to $romance + 1)
+
+我想顺便让可欣想起我们之前的快乐回憶 (memory)。 
+
+[[大家刚进入到社区，美心就惊讶地看着四周。->Environment]]
+
+
+:: SceneArrival {"position":"2700,1275","size":"100,100"}
+明生在大门口等妳们。
+
+明生笑着说：「欢迎你们来，我就住在这个社区的A栋七楼。」
+
+美心抬头看着大楼，惊讶地说：「这个社区好大啊！比我住的大多了。」
+
+明生点点头：「这个社区又大又舒服，可是上个月有一辆汽车被小偷偷了。」
+美心听了吓一跳。
+明生赶紧补充：「因为警察来帮忙，所以很快就找到汽车了。现在白天、晚上都有人负责社区的安全。」
+
+听到这里，妳（可欣）想说什么？
+
+* [[「太好了，现在有人负责安全，住起来才安心。」->ChatSafetyMingsheng]]
+* [[「美心别怕，现在听起来很安全。」->ChatSafetyMeixin]]
+* [[「环境舒服最重要，小偷应该不敢再来了。」->ChatSafetyRelax]]
+
+
+:: SceneHungry {"position":"2700,2050","size":"100,100"}
+妳摸摸肚子说：「聊了这麽久，我有一点儿饿了。」
+
+明生马上说：「那今天我请客，请你们去附近的餐厅吃牛排。」
+
+他指着前方：「从这里往前走，看到红绿灯，往右转就到了。」
+
+三个人一起往餐厅走去。
+
+[[查看今天的结果->CheckEnding]]
+
+
+:: SceneLawn {"position":"2700,1525","size":"100,100"}
+美心指着大门那边：「我在那边看到一大片草地，你们会在那里办活动吗？」
+
+明生说：「会啊！晴天的时候，我们会在那里晒太阳、踢足球；有时候也会在那里野餐、露营，好玩得不得了。」
+
+美心眼睛一亮：「真的吗？我很喜欢露营，以后我也可以来这里露营吗？」
+
+明生转头看着妳：「可以啊！上个週末我跟可欣就在那里露营。」
+
+妳想起了上週末的回想。那天晚上...
+
+* [[重点是和朋友聊天的时候，感觉很放松。->MemoryRelax]]
+* [[重点是明生很会找看星星的位置。->MemoryMingsheng]]
+* [[赶快邀请美心下次一起来。->MemoryMeixin]]
+
+
+:: SceneSports {"position":"2700,1800","size":"100,100"}
+明生继续介绍：「这里还有两座球场和游泳池。有一个校友也住在这个社区，我常跟他一起打网球呢！」
+
+美心有点不好意思地说：「我也会打网球，可是打得不好。」
+
+看着美心脸红的样子，妳会说什麽？
+
+* [[「打得不好没关係，只要有机会运动就好了。」->TalkSportsStandard]]
+* [[「可以请明生教妳啊，他常打球，越来越健康了。」->TalkSportsMingsheng]]
+* [[「没关係，我也打得不好，我们可以一起玩。」->TalkSportsMeixin]]
+
+
+:: ScoreSummary1 {"position":"1125,1050","size":"100,100"}
+**今晚的分数总结：**
+
+**社区推广指数：** (print: $community)
+**浪漫指数：** (print: $romance)
+**友情指数：** (print: $friendship)
+
+---
+如果你想试试别的路线，
+可以[[重新开始明生的社区之旅->Start1]]。
+
+
+:: ScoreSummary2 {"position":"1750,1050","size":"100,100"}
+**今晚的成果总结：**
+
+**想搬家指数 (Living)：** (print: $living)
+(if: $living >= 2)[你对这里的环境非常满意，搬家的可能性很高！]
+(else:)[你觉得环境不错，但还在考虑中。]
+
+**友情指数 (Friend)：** (print: $friend)
+(if: $friend >= 2)[你成功融入了他们，成为了亲密的好友。]
+(else:)[你们的关係维持在不错的朋友阶段。]
+
+**爱情攻略 (Love)：** (print: $love)
+(if: $love >= 2)[你成功製造了暧昧气氛，明生开始在意你了！]
+(else:)[你和明生的互动还算自然，但还没到恋爱的程度。]
+
+<br>
+[[重新开始->Start2]]
+
+
+:: ScoreSummary3 {"position":"2400,1025","size":"100,100"}
+**今天的互动总结：**
+
+**放松指数：** (print: $relax)
+(if: $relax >= 2)[妳非常享受今天的环境。
+妳注意到了社区的安全，也回想起露营的美好回忆。
+这里就像是妳理想中的家。]\
+(else-if: $relax is 1)[妳觉得这里环境不错，
+很适合週末来放松一下心情。]\
+(else:)[妳今天比较专注在跟朋友聊天，
+对环境没有太多的感觉。]
+
+**明生好感：** (print: $mingsheng)
+(if: $mingsheng >= 2)[明生觉得妳是非常懂他的好朋友。
+妳支持他的社区安全感，也对他的运动生活感兴趣。]\
+(else-if: $mingsheng is 1)[明生觉得跟妳聊天很愉快，
+很高兴妳能来参观他的新家。]\
+(else:)[虽然是老朋友，但今天互动比较普通，
+就像一般的聚会一样。]
+
+**美心好感：** (print: $meixin)
+(if: $meixin >= 2)[美心觉得有妳在真好。
+妳消除了她的陌生感，还鼓励她一起运动，她很喜欢妳。]\
+(else-if: $meixin is 1)[美心觉得跟妳一起出来玩很开心，
+下次还愿意一起出游。]\
+(else:)[美心今天可能觉得自己有点像电灯泡，
+或者只是单纯来陪衬的客人。]
+
+---
+
+如果你想看看别的可能，
+可以[[重新一次->Start3]]。
+
+
+:: Start1 {"position":"1400,1025","size":"100,100"}
+(display:"UI-Nav")
+(set: $romance to 0)(set: $community to 0)(set: $friendship to 0)(set: $goal to "")  <!-- 新增：記錄玩家一開始選的目標 -->
+
+我叫做明生，我就住在这个社区的 A 栋七楼。今天可欣和美心要来找我，我一定要好好介绍这里。看着她们走过来，我心里确定了今天的目标......
+
+[[浪漫回憶->Romance]]
+
+[[热情待客->Friendship]]
+
+[[健康生活->Community]]
+
+
+:: Start2 {"position":"2075,1025","size":"100,100"}
+(display:"UI-Nav")
+(set: $living to 0)(set: $friend to 0)(set: $love to 0)(set: $goal to "")
+美心来到了明生住的社区，站在A栋七楼下。
+
+明生笑着说：「欢迎你们来，我就住在这个社区的A栋七楼。」
+美心抬头看着四周，忍不住说：「这个社区好大啊！比我住的大多了。」
+
+看着眼前的环境，美心心里突然有了一个念头。
+今天来到这里，她心里最想要得到什麽呢？
+
+* [[这里环境太好了，我想要搬来这里住。->StartGoalLiving]]
+* [[明生跟可欣看起来很熟，我想成为他们的朋友。->StartGoalFriend]]
+* [[明生今天看起来真帅，我想藉这个机会跟他变熟。->StartGoalLove]]
+
+
+:: Start3 {"position":"2700,1025","size":"100,100"}
+(display:"UI-Nav")
+(set: $mingsheng to 0)(set: $meixin to 0)(set: $relax to 0)(set: $goal to "")
+
+今天是週末，妳（可欣）和美心一起去拜访明生的新家。
+明生住在一个很大的社区，听说环境非常好。
+
+站在社区门口，妳看着眼前的大楼。
+妳心里想着，今天来这里的主要目的是什麽呢？
+
+* [[我想好好享受这里放松的环境。->GoalRelax]]
+* [[我想多跟明生聊聊，很久没见了。->GoalMingsheng]]
+* [[我想跟美心一起玩，陪她认识新朋友。->GoalMeixin]]
+
+
+:: StartGoalFriend {"position":"2075,1200","size":"100,100"}
+(set: $goal to "friend")
+(set: $friend to $friend + 1)
+
+美心看着明生和可欣有说有笑，心想：「他们感情真好。我也希望能加入他们，变成很好朋友。」
+她决定今天多和他们互动，努力加入他们。
+
+[[跟着明生走进大门->Meet]]
+
+
+:: StartGoalLiving {"position":"1950,1200","size":"100,100"}
+(set: $goal to "living")
+(set: $living to $living + 1)
+
+美心心想：「我住的地方太小了，如果能搬来这种有管理、又大的社区该有多好。」
+她决定今天好好看看这里的环境和设备，看看适不适合自己。
+
+[[跟着明生走进大门->Meet]]
+
+
+:: StartGoalLove {"position":"2200,1200","size":"100,100"}
+(set: $goal to "love")
+(set: $love to $love + 1)
+
+美心偷偷看了明生一眼，心想：「平常没机会两人相处，今天来参观他家社区，正好是拉近距离的好机会。」
+她决定今天要把注意力放在明生身上。
+
+[[跟着明生走进大门->Meet]]
+
+
+:: TalkFun {"position":"2075,1475","size":"100,100"}
+(set: $friend to $friend + 1)
+
+美心兴奋地问：「真的吗？我很喜欢露营，以后我也可以加入吗？」
+明生大方地说：「欢迎啊！」
+可欣说：「这样以后我们就可以三个人一起躺在草地上看星星，感觉好轻松。」
+可欣补充说：「早上可以看到阳光、闻到花的香味，就不想去上班了。」
+美心觉得自己被他们接受了，心里很开心。
+
+[[接着，明生带他们去看运动设备。->MidChoice]]
+
+
+:: TalkRomance {"position":"2200,1475","size":"100,100"}
+(set: $love to $love + 1)
+
+美心看着明生說：「哇，躺在草地上看星星，听起来像是电视剧耶！明生你很会享受生活喔。」
+明生有点不好意思地抓抓头：「只是放松啦。」
+美心觉得看到了明生脸红可爱的一面。
+
+[[接着，明生带他们去看运动设备。->MidChoice]]
+
+
+:: TalkSafety {"position":"1950,1475","size":"100,100"}
+(set: $living to $living + 1)
+
+美心认真地问：「虽然有保全，但晚上的灯光够不够亮呢？住在这里真的安心吗？」
+明生详细解释了安全的状况，美心听了觉得很满意，觉得这里是个适合居住的地方。
+
+[[接着，明生带他们去看运动设备。->MidChoice]]
+
+
+:: TalkSportsMeixin {"position":"2850,1925","size":"100,100"}
+(set: $meixin to $meixin + 1)
+
+妳笑着对美心说：「我也不是很厉害，重点是好玩嘛！下次我们可以一起来打。」
+美心听了松了一口气，开心地笑了。
+
+[[聊了这麽久，肚子好像饿了->SceneHungry]]
+
+
+:: TalkSportsMingsheng {"position":"2700,1925","size":"100,100"}
+(set: $mingsheng to $mingsheng + 1)
+
+妳指着明生说：「没关係，明生常打球，可以请他教妳。」
+明生说：「没问题，包在我身上！」
+
+[[聊了这麽久，肚子好像饿了->SceneHungry]]
+
+
+:: TalkSportsStandard {"position":"2575,1925","size":"100,100"}
+(set: $relax to $relax + 1)
+
+妳关心她：「打得不好没关係，只要有机会运动就好了。」
+明生也附和：「对啊！我平常下班回来，有时候游泳，有时候打球，身体越来越健康了。」
+
+大家聊得很开心，气氛很轻松。
+
+[[聊了这麽久，肚子好像饿了->SceneHungry]]
+
+
+:: TaskResult1 {"position":"1125,1175","size":"100,100"}
+(text-colour:orange)[**任务结果：**]
+
+(if: $goal is "community")[
+你一开始的目标是：**(text-colour:cyan)[推广社区]**。\
+(if: $community > $romance and $community > $friendship)[最后你也成功展现了社区优点，**(text-colour:cyan)[任务成功]**。]\
+(else:)[你虽然想介绍社区，但话题好像跑掉了，**(text-colour:red)[任务失败]**。]
+]
+(if: $goal is "romance")[
+你一开始的目标是：**(text-colour:magenta)[追求可欣]**。\
+(if: $romance > $friendship and $romance > $community )[最后可欣对你很有感觉，**(text-colour:magenta)[任务成功]**。]\
+(else:)[你好像不够主动，可欣把你当普通朋友，**(text-colour:red)[任务失败]**。]
+]
+(if: $goal is "friendship")[
+你一开始的目标是：**(text-colour:yellow)[结交美心]**。\
+(if: $friendship > $community and $friendship > $romance)[美心很喜欢你这个朋友，**(text-colour:yellow)[任务成功]**。]\
+(else:)[美心觉得今天只是普通逛逛，**(text-colour:red)[任务失败]**。]
+]
+
+
+:: TaskResult2 {"position":"1750,1175","size":"100,100"}
+(text-colour:orange)[**任务结果：**]
+
+(if: $goal is "living")[
+你一开始的目标是：**(text-colour:magenta)[想搬来这里住]**。\
+(if: $living > $friend and $living > $love)[最后搬家指数最高，**(text-colour:magenta)[任务成功！]**]
+(else:)[最后搬家指数不是最高，**(text-colour:red)[任务失败，可能有别的事更吸引你。]**]
+]
+
+(if: $goal is "friend")[
+你一开始的目标是：**(text-colour:magenta)[想融入朋友圈]**。\
+(if: $friend > $living and $friend > $love)[最后友情指数最高，**(text-colour:magenta)[任务成功！]**]
+(else:)[最后友情指数不是最高，**(text-colour:red)[任务失败，你好像分心了。]**]
+]
+
+(if: $goal is "love")[
+你一开始的目标是：**(text-colour:magenta)[想跟明生变熟]**。\
+(if: $love > $living and $love > $friend)[最后爱情指数最高，**(text-colour:magenta)[任务成功！]**]
+(else:)[最后爱情指数不是最高，**(text-colour:red)[任务失败，下次再加油吧！]**]
+]
+
+
+:: TaskResult3 {"position":"2400,1150","size":"100,100"}
+(text-colour:orange)[**任务结果：**]
+
+(if: $goal is "relax")[
+妳一开始的目标是：**(text-colour:magenta)[好好享受放松的环境]**。\
+(if: $relax > $mingsheng and $relax > $meixin )[最后放松指数达标，**(text-colour:magenta)[任务成功]**。]\
+(else:)[最后放松指数不够高，**(text-colour:red)[任务失败]**。]
+]
+
+(if: $goal is "mingsheng")[
+妳一开始的目标是：**(text-colour:magenta)[多跟明生聊聊]**。\
+(if: $mingsheng > $relax and $mingsheng > $meixin )[最后明生好感度达标，**(text-colour:magenta)[任务成功]**。]\
+(else:)[最后明生好感度不够高，**(text-colour:red)[任务失败]**。]
+]
+
+(if: $goal is "meixin")[
+妳一开始的目标是：**(text-colour:magenta)[陪美心认识新朋友]**。\
+(if: $meixin > $mingsheng and $meixin > $relax )[最后美心好感度达标，**(text-colour:magenta)[任务成功]**。]\
+(else:)[最后美心好感度不够高，**(text-colour:red)[任务失败]**。]
+]
+
+
+:: UI-Nav {"position":"2250,300","size":"100,100"}
+<div class="navbar">(link: "课程目标")[(goto:"课程目标")] • (link: "认识生词")[(goto:"认识生词")] • (link:"游戏首页")[(goto:"游戏首页")]• (link:" 开始")[(goto:" 开始")] </div>
+
+
+:: 游戏首页 {"position":"2050,475","size":"100,100"}
+(display: "UI-Nav")
+
+选一个游戏来挑战。
+[[Game1-生词字谜]]
+[[Game2-拼音填字]]
+[[Game3-生词配对]]
+[[Game4-随机生词]]
+[[Game5-口说挑战]]
+[[Game6-待解单字]]
+
+让我们来DIY自己的小故事吧
+明生的故事 [[Start1]]
+美心的故事 [[Start2]]
+可欣的故事 [[Start3]]
+
+
+:: 认识生词 {"position":"2050,350","size":"100,100"}
+让我们从[[游戏首页]]开始吧!
+
+''生词浏览''
+<div class="grid2">
+(for: each _it, ...$vocab_all)[
+  <div class="card">{(if: _it contains 'img')[
+      <img class="vocab-img" src="(print: _it's 'img')" alt="(print: _it's 'hanzi')">
+    ]}<h3>
+      <span class='hanzi-xl'>(print: _it's 'hanzi')</span>
+      (print: "<span class='hint hint-xl' data-hint='" + (_it's 'pinyin') + "'>ⓘ</span>")
+    </h3>
+    词性：''(print: _it's 'tag')''<br>
+    意思：''(print: _it's 'def')''<br>
+    
+      ]
+      
+
+
+
+:: 课程目标 {"position":"2050,225","size":"100,100"}
+{
+(set: $lessonID to "逛夜市")
+
+(set: $vocab_all to (array:
+
+(datamap:"hanzi","社区","pinyin","shèqū","def","community; neighborhood","tag","N"),
+(datamap:"hanzi","白天","pinyin","báitiān","def","daytime","tag","N"),
+(datamap:"hanzi","被","pinyin","bèi","def","by (passive marker)","tag","Prep"),
+(datamap:"hanzi","小偷","pinyin","xiǎotōu","def","thief","tag","N"),
+(datamap:"hanzi","偷","pinyin","tōu","def","to steal","tag","V"),
+(datamap:"hanzi","负责","pinyin","fùzé","def","to be responsible for; in charge of","tag","V"),
+(datamap:"hanzi","安全","pinyin","ānquán","def","safety; safe","tag","N/A"),
+(datamap:"hanzi","大门","pinyin","dàmén","def","main gate; front door","tag","N"),
+(datamap:"hanzi","草地","pinyin","cǎodì","def","lawn; grass field","tag","N"),
+(datamap:"hanzi","办","pinyin","bàn","def","to hold; to organize; to handle","tag","V"),
+(datamap:"hanzi","晴天","pinyin","qíngtiān","def","sunny day","tag","N"),
+(datamap:"hanzi","野餐","pinyin","yěcān","def","picnic; to picnic","tag","N/V"),
+(datamap:"hanzi","餐","pinyin","cān","def","meal","tag","N"),
+(datamap:"hanzi","露营","pinyin","lùyíng","def","camping; to camp","tag","N/V"),
+(datamap:"hanzi","云","pinyin","yún","def","cloud","tag","N"),
+(datamap:"hanzi","躺","pinyin","tǎng","def","to lie down","tag","V"),
+(datamap:"hanzi","星星","pinyin","xīngxing","def","stars","tag","N"),
+(datamap:"hanzi","感觉","pinyin","gǎnjué","def","to feel; feeling","tag","V/N"),
+(datamap:"hanzi","轻松","pinyin","qīngsōng","def","relaxed; easy","tag","A"),
+(datamap:"hanzi","睡着","pinyin","shuìzháo","def","to fall asleep","tag","V"),
+(datamap:"hanzi","阳光","pinyin","yángguāng","def","sunlight","tag","N"),
+(datamap:"hanzi","香味","pinyin","xiāngwèi","def","fragrance; pleasant smell","tag","N"),
+(datamap:"hanzi","座","pinyin","zuò","def","classifier for buildings, mountains, large objects","tag","M"),
+(datamap:"hanzi","球场","pinyin","qiúchǎng","def","sports field; court","tag","N"),
+(datamap:"hanzi","游泳池","pinyin","yóuyǒngchí","def","swimming pool","tag","N"),
+(datamap:"hanzi","校友","pinyin","xiàoyǒu","def","alumni","tag","N"),
+(datamap:"hanzi","只要","pinyin","zhǐyào","def","as long as; only need to","tag","Conj"),
+(datamap:"hanzi","请客","pinyin","qǐngkè","def","to treat; to host a meal","tag","V"),
+(datamap:"hanzi","牛排","pinyin","niúpái","def","steak","tag","N"),
+(datamap:"hanzi","红绿灯","pinyin","hónglǜdēng","def","traffic light","tag","N")
+
+
+))
+
+
+(set: $textParas to (array:
+"建置中"
+))
+(set: $progress to (datamap:"vocab",0,"pattern",0,"text",0,"practice",0))
+(set: $score to (datamap:"vocab",0,"pattern",0,"text",0,"practice",0))
+(set: $seenVocab to (dataset:))
+(set: $wrongBank to (dataset:))
+(set: $notes to "")
+
+}
+
+[(text-colour: purple ) [今天我们要学什麽?]]
+
+1.能用中文介绍自家社区及附近环境
+2.能说出自己的幸福家园
+3.认识中秋节
+4.学习和节日相关的东西
+
+让我们从[[认识生词]]开始吧!
+
+
+:: StoryStylesheet [stylesheet]
+/* --- 生詞卡片樣式 --- */
+.card {
+  border: 1px solid #ccc;
+  padding: 0.5em 1em 1em 1em;
+  margin-bottom: 1em; /* 在 Flexbox 中，這個屬性依然有效 */
+  border-radius: 8px;
+  font-size: 18px;
+  line-height: 1.4;
+  /* (新增) 為了讓 Flexbox 寬度計算更精準 */
+  box-sizing: border-box; 
+}
+
+/* --- 控制大漢字的大小 --- */
+.hanzi-xl {
+  font-size: 1.8rem;
+  line-height: 1;
+  font-weight: 600;
+}
+
+/* --- 移除卡片中標題的預設上方邊距 --- */
+.card h3 {
+  margin-top: 0;
+}
+
+/* --- (已刪除 .grammar-card，為求最簡化) --- */
+
+/* --- 拼音提示 (Tooltip) 樣式 --- */
+.hint {
+  position: relative;
+  cursor: help;
+}
+
+.hint::after {
+  content: attr(data-hint);
+  position: absolute;
+  top: 1.5em;
+  left: -120%;
+  transform: translateX(-50%);
+  background-color: #333;
+  color: #fff;
+  padding: 5px 10px;
+  border-radius: 4px;
+  white-space: nowrap;
+  font-size: 20px;
+  z-index: 10;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.2s, visibility 0.2s;
+}
+
+/* 滑鼠滑過 ⓘ 時，顯示提示框 */
+.hint:hover::after {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* --- 【修改】使用 Flexbox 的雙欄佈局 --- */
+.grid2 {
+  display: flex;
+  flex-wrap: wrap; /* 允許項目換行 */
+  gap: 1.5em;      /* 設定間距 */
+}
+/* 為 .grid2 中的卡片設定寬度 */
+.grid2 .card {
+  /* 每個卡片佔據 50% 寬度，再減去一半的間距，達成雙欄效果 */
+  flex-basis: calc(50% - 0.75em);
+  flex-grow: 1;
+}
+
+/* --- 單欄網格佈局 --- */
+.grid1 {
+  display: block; /* 使用簡單的區塊佈局即可 */
+}
+.grid1 .card {
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
